@@ -142,10 +142,9 @@ void RecordTrajectory::updateGUI(mc_control::fsm::Controller & ctl)
     ctl.gui()->addElement(
         this, {"RecordTrajectory", "Poses", std::to_string(i)}, mc_rtc::gui::ElementsStacking::Vertical,
         mc_rtc::gui::ArrayLabel("translation [m]", [pose]() -> Eigen::Vector3d { return pose.translation(); }),
-        mc_rtc::gui::ArrayLabel("rpy [deg]",
-                                [pose]() -> Eigen::Vector3d {
-                                  return mc_rbdyn::rpyFromMat(pose.rotation().inverse()) * 180 / mc_rtc::constants::PI;
-                                }),
+        mc_rtc::gui::ArrayLabel(
+            "rpy [deg]", [pose]() -> Eigen::Vector3d
+            { return mc_rbdyn::rpyFromMat(pose.rotation().inverse()) * 180 / mc_rtc::constants::PI; }),
         mc_rtc::gui::Button("Remove", [this, &ctl, i]() { removePose(ctl, i); }));
   }
 }
