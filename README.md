@@ -1,3 +1,5 @@
+## Moved to https://github.com/rolkneematics/panda_prosthesis
+
 # panda_prosthesis
 
 This repository gathers controllers centered around the development and evaluation of Orthosis medical devices.
